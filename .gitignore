@@ -1,0 +1,36 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python / backend
+backend/.venv
+backend/venv
+backend/__pycache__/
+backend/*.pyc
+backend/app/__pycache__/
+
+# Node / frontend
+frontend/.next
+frontend/node_modules
+frontend/.turbo
+
+# Env / secrets / logs
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+logs/
+
+# Docker / misc
+*.log
+*.pid
+*.sqlite3
+.pytest_cache/
+coverage/
+
+# VSCode / JetBrains
+.vscode/
+.idea/

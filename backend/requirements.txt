@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+pydantic
+alembic
+httpx
+beautifulsoup4
+croniter
+apscheduler
