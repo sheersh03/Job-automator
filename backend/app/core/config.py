@@ -32,6 +32,24 @@ class Settings:
     ]
     EMAIL_USE_TLS: bool = os.getenv("EMAIL_USE_TLS", "true").lower() != "false"
 
+    # --- Fresh-job finder (Phase 4) ---
+    JOBFINDER_RECENCY_DAYS: int = int(os.getenv("JOBFINDER_RECENCY_DAYS", "2"))
+    JOBFINDER_MATCH_THRESHOLD: int = int(os.getenv("JOBFINDER_MATCH_THRESHOLD", "3"))
+    JOBFINDER_CV_CAP: int = int(os.getenv("JOBFINDER_CV_CAP", "15"))
+    ADZUNA_APP_ID: str = os.getenv("ADZUNA_APP_ID", "")
+    ADZUNA_APP_KEY: str = os.getenv("ADZUNA_APP_KEY", "")
+    ADZUNA_COUNTRY: str = os.getenv("ADZUNA_COUNTRY", "in")  # 'in' = India; adapter also does a remote pass
+
+    # Location filter: anywhere in India + any Remote. Comma-sep override via env.
+    JOBFINDER_LOCATIONS: list = [
+        t.strip().lower() for t in os.getenv(
+            "JOBFINDER_LOCATIONS",
+            "remote,worldwide,anywhere,distributed,india,noida,gurgaon,gurugram,delhi,ncr,"
+            "bengaluru,bangalore,hyderabad,pune,mumbai,chennai,kolkata,ahmedabad,jaipur,"
+            "uttar pradesh,haryana,karnataka,telangana,maharashtra,tamil nadu,gujarat",
+        ).split(",") if t.strip()
+    ]
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()

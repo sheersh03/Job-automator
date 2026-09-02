@@ -5,7 +5,16 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)
+# SQLite (local, zero-friction) needs check_same_thread=False so the scheduler
+# thread and request threads can share the connection. Postgres ignores it.
+_connect_args = (
+    {"check_same_thread": False}
+    if settings.DATABASE_URL.startswith("sqlite")
+    else {}
+)
+engine = create_engine(
+    settings.DATABASE_URL, pool_pre_ping=True, connect_args=_connect_args
+)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

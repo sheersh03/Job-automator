@@ -1,0 +1,65 @@
+@page { size: Letter; margin: 14mm 15mm; }
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2b2b2b;
+  font-size: 10.3pt;
+  line-height: 1.34;
+  margin: 0;
+}
+
+a { color: #1a4b8c; text-decoration: none; }
+
+/* Header */
+.cv-header { text-align: center; margin-bottom: 10px; }
+.cv-header h1 {
+  font-size: 21pt;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 2px 0;
+  font-weight: 700;
+  color: #111;
+}
+.tagline { font-size: 10.5pt; color: #444; margin-bottom: 3px; }
+.contact { font-size: 9.3pt; color: #555; }
+.contact.links { margin-top: 1px; }
+
+/* Sections */
+section { margin-top: 11px; }
+h2 {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #111;
+  border-bottom: 1px solid #999;
+  padding-bottom: 2px;
+  margin: 0 0 6px 0;
+}
+
+p { margin: 0 0 5px 0; }
+.summary { text-align: justify; }
+.skill-label { font-weight: 700; color: #222; }
+
+/* Experience */
+.role { margin-bottom: 9px; }
+.role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.role-title { font-weight: 700; color: #111; }
+.role-meta { font-size: 9pt; color: #666; white-space: nowrap; }
+ul { margin: 3px 0 3px 0; padding-left: 17px; }
+li { margin-bottom: 2.5px; text-align: justify; }
+.stack { font-size: 9pt; color: #444; margin-top: 2px; }
+
+/* Projects */
+.project { margin-bottom: 6px; }
+.project-name { font-weight: 700; color: #111; }
+.project-url { font-size: 8.7pt; margin-left: 6px; }
+.project-desc { margin-top: 1px; }
+
+/* Education */
+.edu { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+
+/* Avoid orphaned section headers / split roles across pages */
+h2 { break-after: avoid; }
+.role, .project, .edu { break-inside: avoid; }

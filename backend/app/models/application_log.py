@@ -12,7 +12,16 @@ class ApplicationLog(Base):
     job_title = Column(String(255), nullable=True)
     company = Column(String(255), nullable=True)
     location = Column(Text, nullable=True)
-    status = Column(String(50), nullable=False, default="submitted")
+    status = Column(String(50), nullable=False, default="discovered")
     message = Column(Text, nullable=True)
     job_url = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    # Fresh-job finder (Phase 4)
+    origin = Column(String(20), nullable=False, default="recommended")  # recommended | searched
+    posted_at = Column(DateTime, nullable=True)      # when the role was posted
+    archetype = Column(String(50), nullable=True)    # matched CV archetype
+    match_score = Column(Integer, nullable=True)     # relevance score
+    match_terms = Column(Text, nullable=True)        # CV keywords found in the JD (evidence)
+    jd_text = Column(Text, nullable=True)            # stored JD (for gap analysis / regen)
+    cv_pdf_path = Column(Text, nullable=True)        # path to auto-generated tailored CV

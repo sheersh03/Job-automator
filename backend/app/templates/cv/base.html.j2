@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name }} - CV</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+  <header class="cv-header">
+    <h1>{{ name }}</h1>
+    <div class="tagline">{{ tagline }}</div>
+    <div class="contact">
+      {% set parts = [] %}
+      {% if contact.email %}{% set _ = parts.append(contact.email) %}{% endif %}
+      {% if contact.phone %}{% set _ = parts.append(contact.phone) %}{% endif %}
+      {% if contact.location %}{% set _ = parts.append(contact.location) %}{% endif %}
+      {{ parts | join('  |  ') }}
+    </div>
+    <div class="contact links">
+      {% set links = [] %}
+      {% if contact.github %}{% set _ = links.append('<a href="' ~ contact.github ~ '">GitHub</a>') %}{% endif %}
+      {% if contact.portfolio %}{% set _ = links.append('<a href="' ~ contact.portfolio ~ '">Portfolio</a>') %}{% endif %}
+      {% if contact.linkedin %}{% set _ = links.append('<a href="' ~ contact.linkedin ~ '">LinkedIn</a>') %}{% endif %}
+      {{ links | join('  |  ') | safe }}
+    </div>
+  </header>
+
+  {% if summary %}
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">{{ summary }}</p>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Skills</h2>
+    {% if skills.core %}<p><span class="skill-label">Core:</span> {{ skills.core | join(', ') }}</p>{% endif %}
+    {% if skills.familiar %}<p><span class="skill-label">Familiar:</span> {{ skills.familiar | join(', ') }}</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {% for role in experience %}
+    <div class="role">
+      <div class="role-head">
+        <span class="role-title">{{ role.title }} &middot; {{ role.company }}</span>
+        <span class="role-meta">{% if role.location %}{{ role.location }} &middot; {% endif %}{{ role.dates }}</span>
+      </div>
+      {% if role.bullets %}
+      <ul>
+        {% for b in role.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if role.stack %}<p class="stack"><span class="skill-label">Stack:</span> {{ role.stack | join(', ') }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if projects %}
+  <section>
+    <h2>Projects</h2>
+    {% for p in projects %}
+    <div class="project">
+      <span class="project-name">{{ p.name }}</span>{% if p.org %} <span class="role-meta">&middot; {{ p.org }}</span>{% endif %}
+      {% if p.url %}<span class="project-url"><a href="{{ p.url }}">{{ p.url }}</a></span>{% endif %}
+      {% if p.desc %}<div class="project-desc">{{ p.desc }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if education %}
+  <section>
+    <h2>Education</h2>
+    {% for e in education %}
+    <div class="edu">
+      <span class="role-title">{{ e.degree }}</span>
+      <span class="role-meta">{{ e.school }}{% if e.dates %} &middot; {{ e.dates }}{% endif %}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</body>
+</html>
